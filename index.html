@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encantos Literários – Clube de Assinatura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Stars canvas -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- ══ HEADER ══ -->
+<header id="main-header">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">✨</div>
+      <div class="logo-text">
+        Encantos Literários
+        <span>Clube de Assinatura</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#planos">Planos</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#caixa">A Caixa</a>
+      <a href="#depoimentos">Sobre</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#planos" class="btn-primary">✦ Assinar Agora</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#planos"        onclick="closeMenu()">Planos</a>
+  <a href="#como-funciona" onclick="closeMenu()">Como Funciona</a>
+  <a href="#caixa"         onclick="closeMenu()">A Caixa</a>
+  <a href="#depoimentos"   onclick="closeMenu()">Sobre</a>
+  <a href="#planos" class="btn-primary" style="justify-content:center;margin-top:.5rem;" onclick="closeMenu()">✦ Assinar Agora</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+
+  <div class="hero-inner">
+    <!-- Content -->
+    <div class="hero-content reveal-left">
+      <div class="hero-badge"><span class="dot"></span> Novo por assinatura — desde 2022</div>
+
+      <h1 class="hero-title">
+        Desperte a sua<br>
+        <span class="gradient-text">imaginação</span> e<br>
+        explore novos mundos
+      </h1>
+
+      <p class="hero-subtitle">
+        Receba mensalmente uma curadoria exclusiva de livros e mimos literários na porta da sua casa.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#planos" class="btn-primary" style="font-size:1.05rem;padding:.9rem 2.2rem;">
+          ✦ Quero fazer parte
+        </a>
+        <a href="#como-funciona" class="btn-outline">Como funciona?</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong class="gradient-text">+8.400</strong>
+          <span>Assinantes ativos</span>
+        </div>
+        <div class="hero-stat">
+          <strong class="gradient-text">4.9★</strong>
+          <span>Avaliação média</span>
+        </div>
+        <div class="hero-stat">
+          <strong class="gradient-text">100%</strong>
+          <span>Curadoria exclusiva</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual -->
+    <div class="hero-visual reveal-right">
+      <div class="book-scene">
+        <div class="book-glow"></div>
+        <svg class="book-svg" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Magic glow background -->
+          <ellipse cx="170" cy="220" rx="120" ry="30" fill="url(#shadowGrad)" opacity="0.5"/>
+
+          <!-- Book pages (right side) -->
+          <path d="M170 280 L285 240 L285 140 L170 160 Z" fill="url(#rightPage)" rx="4"/>
+          <!-- Book pages (left side) -->
+          <path d="M170 280 L55 240 L55 140 L170 160 Z" fill="url(#leftPage)" rx="4"/>
+          <!-- Spine -->
+          <rect x="164" y="155" width="12" height="130" fill="url(#spineGrad)" rx="3"/>
+
+          <!-- Glow effect on book -->
+          <ellipse cx="170" cy="165" rx="80" ry="15" fill="url(#glowTop)" opacity="0.6"/>
+
+          <!-- Magic elements coming out -->
+          <!-- Stars -->
+          <g opacity="0.95">
+            <path d="M200 100 L203 110 L213 110 L205 116 L208 126 L200 120 L192 126 L195 116 L187 110 L197 110 Z" fill="#FFD700" filter="url(#starGlow)"/>
+            <path d="M135 80 L137 87 L144 87 L138 91 L140 98 L135 94 L130 98 L132 91 L126 87 L133 87 Z" fill="#C850C0" filter="url(#starGlow)"/>
+            <path d="M240 130 L241.5 135 L247 135 L242.5 138 L244 143 L240 140 L236 143 L237.5 138 L233 135 L238.5 135 Z" fill="#00D4FF" filter="url(#starGlow)"/>
+            <path d="M110 115 L111 119 L115 119 L112 121 L113 125 L110 123 L107 125 L108 121 L105 119 L109 119 Z" fill="#6C63FF" filter="url(#starGlow)"/>
+          </g>
+
+          <!-- Sparkle dots -->
+          <circle cx="175" cy="70" r="4" fill="#6C63FF" opacity="0.9" filter="url(#starGlow)"/>
+          <circle cx="220" cy="85" r="3" fill="#00D4FF" opacity="0.8" filter="url(#starGlow)"/>
+          <circle cx="145" cy="60" r="3.5" fill="#C850C0" opacity="0.85" filter="url(#starGlow)"/>
+          <circle cx="260" cy="100" r="2.5" fill="#FFD700" opacity="0.8" filter="url(#starGlow)"/>
+          <circle cx="100" cy="95" r="2" fill="#9B59FF" opacity="0.75" filter="url(#starGlow)"/>
+          <circle cx="185" cy="45" r="2" fill="#00D4FF" opacity="0.7" filter="url(#starGlow)"/>
+
+          <!-- Swirl / magic lines -->
+          <path d="M170 155 Q195 110 230 75" stroke="url(#swirlGrad1)" stroke-width="1.5" fill="none" stroke-dasharray="4 4" opacity="0.6"/>
+          <path d="M170 155 Q145 105 115 72" stroke="url(#swirlGrad2)" stroke-width="1.5" fill="none" stroke-dasharray="4 4" opacity="0.6"/>
+          <path d="M170 155 Q200 130 250 120" stroke="url(#swirlGrad3)" stroke-width="1.2" fill="none" stroke-dasharray="3 5" opacity="0.5"/>
+          <path d="M170 155 Q140 125 90 108" stroke="url(#swirlGrad3)" stroke-width="1.2" fill="none" stroke-dasharray="3 5" opacity="0.5"/>
+
+          <!-- Open book lines (text simulation) -->
+          <line x1="185" y1="200" x2="270" y2="185" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="185" y1="210" x2="265" y2="196" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="185" y1="220" x2="268" y2="207" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="185" y1="230" x2="260" y2="217" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="155" y1="200" x2="70" y2="185" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="155" y1="210" x2="75" y2="196" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="155" y1="220" x2="72" y2="207" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="155" y1="230" x2="80" y2="217" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-linecap="round"/>
+
+          <defs>
+            <linearGradient id="rightPage" x1="170" y1="140" x2="285" y2="280" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4a3090"/>
+              <stop offset="100%" stop-color="#1a1045"/>
+            </linearGradient>
+            <linearGradient id="leftPage" x1="170" y1="140" x2="55" y2="280" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5a3aa0"/>
+              <stop offset="100%" stop-color="#200e50"/>
+            </linearGradient>
+            <linearGradient id="spineGrad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+              <stop offset="0%" stop-color="#2a1060"/>
+              <stop offset="100%" stop-color="#6C63FF"/>
+            </linearGradient>
+            <radialGradient id="glowTop" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6C63FF" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#6C63FF" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6C63FF" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#6C63FF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="swirlGrad1" x1="170" y1="155" x2="230" y2="75" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6C63FF"/>
+              <stop offset="100%" stop-color="#00D4FF"/>
+            </linearGradient>
+            <linearGradient id="swirlGrad2" x1="170" y1="155" x2="115" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6C63FF"/>
+              <stop offset="100%" stop-color="#C850C0"/>
+            </linearGradient>
+            <linearGradient id="swirlGrad3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9B59FF"/>
+              <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="starGlow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+        </svg>
+
+        <!-- Floating particles -->
+        <div id="particles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMO FUNCIONA ══ -->
+<section id="como-funciona">
+  <div class="container">
+    <p class="section-label reveal">✦ Simples e mágico</p>
+    <h2 class="section-title reveal">Como funciona?</h2>
+    <p class="section-sub reveal">Em apenas 3 passos você entra para o clube e começa a receber sua dose mensal de magia literária.</p>
+
+    <div class="steps-grid">
+      <div class="step-card reveal" style="transition-delay:.05s">
+        <span class="step-number">01</span>
+        <div class="step-icon">📖</div>
+        <h3>Escolha seu plano</h3>
+        <p>Selecione entre os planos Mensal, Semestral ou Anual. Quanto mais longo, mais você economiza!</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.15s">
+        <span class="step-number">02</span>
+        <div class="step-icon">✨</div>
+        <h3>Curadoria exclusiva</h3>
+        <p>Nossa equipe seleciona a dedo obras que vão encantar você — desde best-sellers a joias literárias raras.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.25s">
+        <span class="step-number">03</span>
+        <div class="step-icon">📦</div>
+        <h3>Receba em casa</h3>
+        <p>Sua caixa mágica chega toda mês com o livro do mês e surpresas literárias cuidadosamente embaladas.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.35s">
+        <span class="step-number">04</span>
+        <div class="step-icon">🌟</div>
+        <h3>Compartilhe a magia</h3>
+        <p>Junte-se à nossa comunidade de leitores, participe dos encontros virtuais e troque experiências.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ O QUE VEM NA CAIXA ══ -->
+<section id="caixa">
+  <div class="caixa-bg"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <p class="section-label reveal">✦ A experiência completa</p>
+    <h2 class="section-title reveal">O que vem na sua caixa?</h2>
+    <p class="section-sub reveal">Cada entrega é uma experiência pensada para todos os seus sentidos. Prepare-se para se surpreender.</p>
+
+    <div class="caixa-grid">
+      <div class="caixa-items">
+        <div class="caixa-item reveal" style="transition-delay:.05s">
+          <div class="caixa-item-icon icon-purple">📚</div>
+          <div class="caixa-item-info">
+            <h3>Livro do Mês</h3>
+            <p>Um título cuidadosamente selecionado pela nossa curadoria — best-sellers, lançamentos ou clássicos redescobertos.</p>
+          </div>
+        </div>
+        <div class="caixa-item reveal" style="transition-delay:.15s">
+          <div class="caixa-item-icon icon-cyan">🔖</div>
+          <div class="caixa-item-info">
+            <h3>Marcadores Artesanais</h3>
+            <p>Marcadores exclusivos ilustrados por artistas independentes, temáticos ao livro do mês.</p>
+          </div>
+        </div>
+        <div class="caixa-item reveal" style="transition-delay:.25s">
+          <div class="caixa-item-icon icon-pink">🎁</div>
+          <div class="caixa-item-info">
+            <h3>Brinde Exclusivo</h3>
+            <p>Uma surpresa mágica toda mês: canecas, prints, camisetas, velas aromáticas temáticas e muito mais.</p>
+          </div>
+        </div>
+        <div class="caixa-item reveal" style="transition-delay:.35s">
+          <div class="caixa-item-icon icon-gold">💌</div>
+          <div class="caixa-item-info">
+            <h3>Carta da Curadora</h3>
+            <p>Uma carta escrita à mão pela nossa curadora contando a história por trás da escolha do livro do mês.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-visual reveal-right">
+        <div class="box-wrapper">
+          <div class="box-glow2"></div>
+          <div class="box-svg-wrap">
+            <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <!-- Box shadow -->
+              <ellipse cx="150" cy="268" rx="90" ry="14" fill="url(#boxShadow)" opacity="0.5"/>
+
+              <!-- Box body -->
+              <path d="M60 150 L60 255 L240 255 L240 150 Z" fill="url(#boxBody)" rx="4"/>
+              <!-- Box side -->
+              <path d="M240 150 L270 130 L270 235 L240 255 Z" fill="url(#boxSide)"/>
+              <!-- Box top face -->
+              <path d="M60 150 L90 130 L270 130 L240 150 Z" fill="url(#boxTop)"/>
+
+              <!-- Box lid -->
+              <path d="M50 110 L50 155 L250 155 L250 110 Z" fill="url(#lidBody)" rx="3"/>
+              <path d="M250 110 L280 90 L280 135 L250 155 Z" fill="url(#lidSide)"/>
+              <path d="M50 110 L80 90 L280 90 L250 110 Z" fill="url(#lidTop)"/>
+
+              <!-- Ribbon vertical -->
+              <rect x="138" y="85" width="22" height="175" fill="url(#ribbonV)" opacity="0.9"/>
+              <!-- Ribbon horizontal -->
+              <rect x="48" y="145" width="205" height="18" fill="url(#ribbonH)" opacity="0.9"/>
+
+              <!-- Bow -->
+              <ellipse cx="149" cy="90" rx="28" ry="14" fill="url(#bowLeft)" transform="rotate(-20 149 90)" opacity="0.95"/>
+              <ellipse cx="149" cy="90" rx="28" ry="14" fill="url(#bowRight)" transform="rotate(20 149 90)" opacity="0.95"/>
+              <circle cx="149" cy="90" r="10" fill="url(#bowCenter)"/>
+
+              <!-- Stars floating -->
+              <path d="M80 85 L82 92 L89 92 L83 96 L85 103 L80 99 L75 103 L77 96 L71 92 L78 92 Z" fill="#FFD700" opacity="0.9" filter="url(#glow2)"/>
+              <path d="M215 75 L216.5 80 L222 80 L217.5 83 L219 88 L215 85 L211 88 L212.5 83 L208 80 L213.5 80 Z" fill="#00D4FF" opacity="0.85" filter="url(#glow2)"/>
+              <circle cx="55" cy="120" r="4" fill="#C850C0" opacity="0.8" filter="url(#glow2)"/>
+              <circle cx="245" cy="115" r="3" fill="#6C63FF" opacity="0.85" filter="url(#glow2)"/>
+              <circle cx="100" cy="65" r="3" fill="#9B59FF" opacity="0.75" filter="url(#glow2)"/>
+              <circle cx="200" cy="60" r="2.5" fill="#FFD700" opacity="0.7" filter="url(#glow2)"/>
+
+              <!-- Book peeking out -->
+              <rect x="108" y="60" width="44" height="72" rx="3" fill="url(#bookPeek)" transform="rotate(-5 130 96)"/>
+              <rect x="108" y="60" width="8" height="72" rx="2" fill="url(#bookSpine)" transform="rotate(-5 130 96)"/>
+
+              <defs>
+                <radialGradient id="boxShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#6C63FF" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#6C63FF" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="boxBody" x1="60" y1="150" x2="240" y2="255" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2a1060"/>
+                  <stop offset="100%" stop-color="#1a0840"/>
+                </linearGradient>
+                <linearGradient id="boxSide" x1="240" y1="150" x2="270" y2="255" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1a0840"/>
+                  <stop offset="100%" stop-color="#100530"/>
+                </linearGradient>
+                <linearGradient id="boxTop" x1="60" y1="150" x2="270" y2="130" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4a2090"/>
+                  <stop offset="100%" stop-color="#6C63FF"/>
+                </linearGradient>
+                <linearGradient id="lidBody" x1="50" y1="110" x2="250" y2="155" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3a1870"/>
+                  <stop offset="100%" stop-color="#200e50"/>
+                </linearGradient>
+                <linearGradient id="lidSide" x1="250" y1="110" x2="280" y2="155" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#180840"/>
+                  <stop offset="100%" stop-color="#100530"/>
+                </linearGradient>
+                <linearGradient id="lidTop" x1="50" y1="110" x2="280" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5a30a0"/>
+                  <stop offset="100%" stop-color="#8B63FF"/>
+                </linearGradient>
+                <linearGradient id="ribbonV" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#C850C0"/>
+                  <stop offset="100%" stop-color="#FF6B9D"/>
+                </linearGradient>
+                <linearGradient id="ribbonH" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#C850C0"/>
+                  <stop offset="100%" stop-color="#FF6B9D"/>
+                </linearGradient>
+                <radialGradient id="bowLeft" cx="40%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#FF6B9D"/>
+                  <stop offset="100%" stop-color="#C850C0"/>
+                </radialGradient>
+                <radialGradient id="bowRight" cx="60%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#C850C0"/>
+                  <stop offset="100%" stop-color="#9B1EA0"/>
+                </radialGradient>
+                <radialGradient id="bowCenter" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF8EC8"/>
+                  <stop offset="100%" stop-color="#C850C0"/>
+                </radialGradient>
+                <linearGradient id="bookPeek" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#6C63FF"/>
+                  <stop offset="100%" stop-color="#2a1060"/>
+                </linearGradient>
+                <linearGradient id="bookSpine" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#2a1060"/>
+                  <stop offset="100%" stop-color="#4a30a0"/>
+                </linearGradient>
+                <filter id="glow2">
+                  <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIVRO DO MÊS ══ -->
+<section id="livro-mes">
+  <div class="container">
+    <div class="livro-inner">
+      <div class="book-cover-wrap reveal-left">
+        <div class="book-cover-bg-glow"></div>
+        <div class="book-cover-3d" style="perspective:800px">
+          <div class="cover-stars">⭐✨🌙</div>
+          <div class="cover-title">O Castelo<br>na Colina</div>
+          <div class="cover-author">— Eleanor Blackwood —</div>
+          <div style="margin-top:1rem;font-size:.7rem;color:rgba(255,255,255,.4);text-align:center;line-height:1.4">
+            Ficção Mágica<br>Fantasia Literária
+          </div>
+        </div>
+        <div class="badge-mes">📅 Julho 2025</div>
+      </div>
+
+      <div class="livro-info reveal-right">
+        <p class="section-label" style="text-align:left">✦ Curadoria do mês</p>
+        <h2>Conheça o livro<br><span class="gradient-text">escolhido para julho</span></h2>
+        <p>
+          "O Castelo na Colina" é uma obra que transcende o tempo e o espaço, levando o leitor a uma jornada pela mente e pelo coração. Com uma escrita lírica e envolvente, Eleanor Blackwood constrói um universo onde magia e realidade se entrelaçam de forma inesquecível.
+        </p>
+        <p>
+          Nossa curadora escolheu este título por sua capacidade única de despertar a imaginação e provocar reflexões profundas sobre pertencimento e identidade.
+        </p>
+
+        <div class="livro-tags">
+          <span class="tag">Fantasia</span>
+          <span class="tag">Ficção Literária</span>
+          <span class="tag">★ 4.9/5</span>
+          <span class="tag">368 páginas</span>
+        </div>
+
+        <a href="#planos" class="btn-primary">✦ Quero receber este livro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PLANOS ══ -->
+<section id="planos">
+  <div class="planos-bg"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <p class="section-label reveal">✦ Escolha sua jornada</p>
+    <h2 class="section-title reveal">Assinatura <span class="gradient-text">Encantos Literários</span></h2>
+    <p class="section-sub reveal">Sem taxas escondidas, sem complicação. Cancele quando quiser.</p>
+
+    <div class="planos-grid">
+
+      <!-- MENSAL -->
+      <div class="plan-card reveal" style="transition-delay:.05s">
+        <div class="plan-header">
+          <div class="plan-icon plan-icon-mensal">🌊</div>
+          <div class="plan-name">Mensal</div>
+          <div class="plan-period">Renovação mensal</div>
+        </div>
+        <div class="plan-price">
+          <div class="from">a partir de</div>
+          <div class="amount">
+            <span class="currency">R$</span>
+            <span class="value">55</span>
+            <span class="cents">,90</span>
+          </div>
+          <div class="per">por mês</div>
+        </div>
+        <ul class="plan-features">
+          <li class="active"><span class="check">✦</span> 1 livro curado por mês</li>
+          <li class="active"><span class="check">✦</span> Marcador exclusivo</li>
+          <li class="active"><span class="check">✦</span> Carta da curadora</li>
+          <li class="active"><span class="check">✦</span> Frete grátis</li>
+          <li><span class="x">✕</span> Brinde surpresa mensal</li>
+          <li><span class="x">✕</span> Acesso à comunidade VIP</li>
+          <li><span class="x">✕</span> Desconto em livreiros parceiros</li>
+        </ul>
+        <div class="plan-cta">
+          <a href="#" class="btn-outline">Assinar Mensal</a>
+        </div>
+      </div>
+
+      <!-- SEMESTRAL (popular) -->
+      <div class="plan-card popular reveal" style="transition-delay:.15s">
+        <div class="popular-badge">⭐ Mais Popular</div>
+        <div class="plan-header">
+          <div class="plan-icon plan-icon-semes">✨</div>
+          <div class="plan-name">Semestral</div>
+          <div class="plan-period">Cobrança a cada 6 meses</div>
+        </div>
+        <div class="plan-price">
+          <div class="from">a partir de</div>
+          <div class="amount">
+            <span class="currency">R$</span>
+            <span class="value">42</span>
+            <span class="cents">,90</span>
+          </div>
+          <div class="per">por mês · R$ 257,40 semestral</div>
+          <span class="plan-savings">🎉 Economize 23%</span>
+        </div>
+        <ul class="plan-features">
+          <li class="active"><span class="check">✦</span> 1 livro curado por mês</li>
+          <li class="active"><span class="check">✦</span> Marcador exclusivo</li>
+          <li class="active"><span class="check">✦</span> Carta da curadora</li>
+          <li class="active"><span class="check">✦</span> Frete grátis</li>
+          <li class="active"><span class="check">✦</span> Brinde surpresa mensal</li>
+          <li class="active"><span class="check">✦</span> Acesso à comunidade VIP</li>
+          <li><span class="x">✕</span> Desconto em livreiros parceiros</li>
+        </ul>
+        <div class="plan-cta">
+          <a href="#" class="btn-primary">✦ Assinar Semestral</a>
+        </div>
+      </div>
+
+      <!-- ANUAL -->
+      <div class="plan-card reveal" style="transition-delay:.25s">
+        <div class="plan-header">
+          <div class="plan-icon plan-icon-anual">👑</div>
+          <div class="plan-name">Anual</div>
+          <div class="plan-period">Cobrança anual</div>
+        </div>
+        <div class="plan-price">
+          <div class="from">a partir de</div>
+          <div class="amount">
+            <span class="currency">R$</span>
+            <span class="value">35</span>
+            <span class="cents">,90</span>
+          </div>
+          <div class="per">por mês · R$ 430,80 anual</div>
+          <span class="plan-savings" style="background:rgba(255,200,50,.12);border-color:rgba(255,200,50,.3);color:#FFD700;">🏆 Economize 36%</span>
+        </div>
+        <ul class="plan-features">
+          <li class="active"><span class="check">✦</span> 1 livro curado por mês</li>
+          <li class="active"><span class="check">✦</span> Marcador exclusivo</li>
+          <li class="active"><span class="check">✦</span> Carta da curadora</li>
+          <li class="active"><span class="check">✦</span> Frete grátis</li>
+          <li class="active"><span class="check">✦</span> Brinde surpresa mensal</li>
+          <li class="active"><span class="check">✦</span> Acesso à comunidade VIP</li>
+          <li class="active"><span class="check">✦</span> Desconto em livreiros parceiros</li>
+        </ul>
+        <div class="plan-cta">
+          <a href="#" class="btn-outline">Assinar Anual</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Guarantee -->
+    <div class="reveal" style="text-align:center;margin-top:2.5rem;display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;">
+      <span style="font-size:1.5rem">🔒</span>
+      <span style="font-size:.88rem;color:var(--muted)">Garantia de satisfação de 30 dias · Cancelamento a qualquer momento · Pagamento 100% seguro</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section id="depoimentos">
+  <div class="container">
+    <p class="section-label reveal">✦ Quem já se encantou</p>
+    <h2 class="section-title reveal">O que nossos leitores <span class="gradient-text">dizem</span></h2>
+    <p class="section-sub reveal">Mais de 8.400 leitores já fazem parte desta comunidade mágica.</p>
+
+    <div class="dep-grid">
+      <div class="dep-card reveal" style="transition-delay:.05s">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Cada caixa é uma surpresa incrível! Os livros escolhidos sempre superam minhas expectativas, e os brindes são simplesmente encantadores. Não consigo imaginar minha rotina sem o Encantos Literários."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">M</div>
+          <div>
+            <div class="dep-name">Mariana Costa</div>
+            <div class="dep-loc">São Paulo, SP · Assinante há 2 anos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card reveal" style="transition-delay:.15s">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"A curadoria é impecável! Já descobri autores que nunca teria encontrado sozinha. A carta da curadora tem uma sensibilidade ímpar — sinto que está contando a história para mim pessoalmente."</p>
+        <div class="dep-author">
+          <div class="dep-avatar" style="background:linear-gradient(135deg,#C850C0,#FF6B9D)">J</div>
+          <div>
+            <div class="dep-name">Julia Fernandes</div>
+            <div class="dep-loc">Rio de Janeiro, RJ · Assinante há 1 ano</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card reveal" style="transition-delay:.25s">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Assino o plano anual e foi o melhor investimento que fiz. Cada mês é uma surpresa diferente — abrir a caixa virou um ritual sagrado aqui em casa. Os marcadores são de outro nível!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar" style="background:linear-gradient(135deg,#00D4FF,#6C63FF)">R</div>
+          <div>
+            <div class="dep-name">Rafael Moura</div>
+            <div class="dep-loc">Belo Horizonte, MG · Assinante há 3 anos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section id="cta-final">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="cta-box reveal">
+      <h2>Pronto para se <span class="gradient-text">encantar</span>?</h2>
+      <p>Junte-se a milhares de leitores apaixonados e deixe a magia dos livros transformar a sua vida, uma página de cada vez.</p>
+      <div class="cta-actions">
+        <a href="#planos" class="btn-primary" style="font-size:1.05rem;padding:.9rem 2.2rem;">✦ Começar agora</a>
+        <a href="#como-funciona" class="btn-outline">Saiba mais</a>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.8rem;color:var(--muted);">Sem compromisso · Cancele quando quiser · Frete grátis</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">✨</div>
+        <div class="logo-text">
+          Encantos Literários
+          <span>Clube de Assinatura</span>
+        </div>
+      </a>
+      <p>Trazemos o universo mágico dos livros até a sua porta, todos os meses, com curadoria exclusiva e cuidado especial.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#caixa">A Caixa</a></li>
+        <li><a href="#livro-mes">Livro do Mês</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Minha Assinatura</a></li>
+        <li><a href="#">Rastrear Pedido</a></li>
+        <li><a href="#">Fale Conosco</a></li>
+        <li><a href="#">Política de Troca</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Termos de Uso</a></li>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">Cookies</a></li>
+        <li><a href="#">Cancelamento</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Encantos Literários. Todos os direitos reservados.</span>
+    <span>Feito com ✨ e muito amor pelos livros</span>
+  </div>
+</footer>
+<script src="JS/script.js"></script>
+
+</body>
+</html>
